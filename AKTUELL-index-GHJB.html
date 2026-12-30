@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="de">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XRISTOS | 14.05</title>
+<script>
+var appCache = window.applicationCache;
+if (appCache.status === 0) {
+  window.location.replace("cache.html");
+}
+appCache.addEventListener("updateready", function () {
+  appCache.swapCache();
+  window.location.replace("cache.html");
+});
+</script>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ice:#eafaff;--blue:#36bfff;--cyan:#00e5ff;--muted:#7197b5}
+html,body{margin:0;width:100%;height:100%;background:#020711;color:var(--ice)}
+body{
+  position:relative;isolation:isolate;
+  font:13px/1.65 "Consolas","Lucida Console","Courier New",monospace;
+  display:flex;flex-direction:column;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(0,115,220,.2),transparent 42%),
+    radial-gradient(ellipse at 5% 5%,rgba(0,225,255,.13),transparent 32%),
+    radial-gradient(ellipse at 100% 100%,rgba(0,83,190,.2),transparent 38%),
+    linear-gradient(135deg,#030814 0%,#07172b 48%,#020711 100%);
+}
+body:before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.25;
+  background-image:
+    linear-gradient(rgba(67,174,255,.13) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(67,174,255,.13) 1px,transparent 1px);
+  background-size:42px 42px;
+  mask-image:linear-gradient(to bottom,black,transparent 90%);
+}
+body:after{
+  content:"";position:fixed;inset:9px;z-index:9999;pointer-events:none;
+  border:2px solid rgba(244,251,255,.95);border-radius:9px;
+  box-shadow:0 0 7px #fff,0 0 18px rgba(255,255,255,.8),
+    0 0 38px rgba(0,174,255,.8),inset 0 0 22px rgba(0,174,255,.2);
+}
+#hdr{
+  position:relative;padding:22px 30px;min-height:78px;
+  border-bottom:1px solid rgba(63,190,255,.36);
+  background:linear-gradient(100deg,rgba(4,26,49,.94),rgba(4,12,27,.88) 58%,rgba(3,24,46,.94));
+  display:flex;align-items:center;gap:17px;flex:0 0 auto;
+  box-shadow:0 10px 38px rgba(0,126,255,.14),inset 0 -1px rgba(255,255,255,.06);
+  backdrop-filter:blur(16px);
+}
+#hdr:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(#fff,#19bfff);box-shadow:0 0 12px #00bfff,0 0 26px #008cff}
+#hdr:after{content:"";position:absolute;right:28px;top:0;width:90px;height:1px;background:#fff;box-shadow:0 0 10px #fff,0 0 22px #00bfff}
+#hdr b{
+  position:relative;display:inline-block;font-size:clamp(20px,3vw,27px);
+  font-weight:900;letter-spacing:clamp(3px,.7vw,6px);color:#fff;padding:1px 3px;
+  text-shadow:0 0 2px #fff,0 0 8px #fff,0 0 17px rgba(255,255,255,.95),0 0 34px rgba(0,174,255,.95);
+  filter:drop-shadow(0 0 9px rgba(255,255,255,.45));
+}
+#hdr b:after{content:"";position:absolute;left:2px;right:2px;bottom:-7px;height:2px;background:linear-gradient(90deg,transparent,#fff 15%,#fff 85%,transparent);box-shadow:0 0 9px #fff,0 0 20px #00bfff}
+#hdr span{
+  font-size:9px;letter-spacing:2.5px;color:#a8eaff;border:1px solid rgba(70,194,255,.42);
+  padding:6px 10px;background:linear-gradient(135deg,rgba(0,151,255,.17),rgba(0,229,255,.04));
+  box-shadow:inset 0 0 14px rgba(0,153,255,.08),0 0 15px rgba(0,153,255,.08);
+}
+#hdr .st{
+  margin-left:auto;font-size:10px;letter-spacing:2px;color:#a5c2d8;padding:6px 12px;
+  border:1px solid rgba(125,190,225,.25);border-radius:2px;background:rgba(3,14,29,.72);
+  box-shadow:inset 0 0 12px rgba(0,145,255,.07);
+}
+#hdr .st:before{content:"●";font-size:8px;margin-right:8px;color:#70a9c7}
+#hdr .st.ok{color:#a5ffe0;border-color:rgba(40,255,190,.45);text-shadow:0 0 10px rgba(40,255,190,.45)}
+#hdr .st.ok:before{color:#45ffc0;text-shadow:0 0 9px #32f5a1}
+#hdr .st.bad{color:#ff9ca8;border-color:rgba(255,75,95,.45)}
+#hdr .st.bad:before{color:#ff586b}
+#hdr .st.run{color:#9beaff;border-color:rgba(0,190,255,.55);text-shadow:0 0 10px rgba(0,190,255,.4)}
+#hdr .st.run:before{color:#19caff;text-shadow:0 0 9px #19baff}
+#bar{height:3px;background:rgba(25,65,99,.55);flex:0 0 3px;box-shadow:0 1px 14px rgba(0,145,255,.2)}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#087cff,#47d8ff,#fff);box-shadow:0 0 9px #fff,0 0 17px #00aaff;transition:width .3s}
+#bar.bad i{background:#ff4d68;box-shadow:0 0 12px #ff4d68}
+#bar.ok i{background:linear-gradient(90deg,#00b887,#6dffc4);box-shadow:0 0 12px #00e6a0}
+#log{
+  position:relative;flex:1 1 auto;overflow-y:auto;margin:clamp(18px,4vh,38px) clamp(16px,5vw,68px);
+  padding:clamp(18px,3vw,30px);white-space:pre-wrap;word-break:break-word;
+  font-size:12px;line-height:1.9;color:#b8d7e9;
+  background:linear-gradient(145deg,rgba(5,22,42,.88),rgba(2,10,22,.94));
+  border:1px solid rgba(66,187,255,.35);border-radius:5px;
+  box-shadow:0 0 0 1px rgba(0,130,255,.08),0 18px 55px rgba(0,0,0,.42),
+    0 0 34px rgba(0,128,255,.13),inset 0 0 45px rgba(0,119,220,.08);
+  scrollbar-color:#1675a9 #071321;scrollbar-width:thin;
+  backdrop-filter:blur(12px);
+}
+#log:before{
+  content:"◈  XRISTOS  /  SYSTEM TERMINAL     •     LIVE DIAGNOSTICS";
+  display:block;margin:0 0 18px;padding:0 0 13px;color:#75d8ff;
+  font-size:10px;letter-spacing:2px;border-bottom:1px solid rgba(72,185,255,.25);
+  text-shadow:0 0 12px rgba(0,180,255,.55);
+}
+#log:after{
+  content:"";position:sticky;display:block;bottom:-30px;height:2px;
+  background:linear-gradient(90deg,transparent,#27caff,transparent);
+  box-shadow:0 0 12px #00bfff;opacity:.65;
+}
+#log .ok{color:#7dffd0;text-shadow:0 0 9px rgba(40,255,170,.2)}
+#log .bad{color:#ff8997;text-shadow:0 0 8px rgba(255,75,95,.2)}
+#log .warn{color:#ffcf83}
+#log .dim{color:#76a4c2}
+#foot{
+  display:block;padding:15px 18px;border-top:1px solid rgba(0,174,255,.28);
+  background:linear-gradient(90deg,rgba(3,12,25,.96),rgba(5,22,40,.96),rgba(3,12,25,.96));
+  flex:0 0 auto;color:#b9eaff;font-size:13px;font-weight:700;letter-spacing:5px;text-align:center;
+  text-shadow:0 0 5px rgba(205,244,255,.42),0 0 13px rgba(0,174,255,.32);
+}
+#b{
+  display:block;width:100%;margin:12px 0 0;padding:16px 12px;
+  background:linear-gradient(100deg,#07335a,#087fc0,#07335a);color:#effcff;
+  border:1px solid #53d5ff;border-radius:3px;
+  font:700 15px/1 "Consolas","Lucida Console","Courier New",monospace;
+  letter-spacing:4px;cursor:pointer;box-shadow:0 0 18px rgba(0,145,255,.25),inset 0 0 16px rgba(255,255,255,.08);
+}
+#b:active{background:#0b8dce;color:#fff;box-shadow:0 0 28px #00aaff}
+#b.off,#b:disabled{opacity:.35;cursor:default}
+#btn-hen,#payload-select,#btn-log{display:none!important}
+#msg,#out{display:none!important}
+@media(max-width:600px){
+  #hdr{padding:18px 20px;gap:11px;min-height:68px}
+  #hdr span{font-size:8px;letter-spacing:1.5px;padding:5px 7px}
+  #hdr .st{font-size:9px;padding:5px 8px;letter-spacing:1px}
+  #log{margin:18px 16px;padding:17px 15px;font-size:11px}
+  #log:before{font-size:8px;letter-spacing:1px}
+  body:after{inset:6px}
+}
+@media(prefers-reduced-motion:no-preference){
+  #hdr b{animation:neonPulse 4.5s ease-in-out infinite alternate}
+  @keyframes neonPulse{from{filter:drop-shadow(0 0 5px rgba(255,255,255,.35))}to{filter:drop-shadow(0 0 13px rgba(255,255,255,.75))}}
+}
+
+
+
+  /* Greek flag across the marked inner terminal area, with distressed shading */
+  #log{background:linear-gradient(145deg,#04182d,#020d1d);isolation:isolate}
+  #log .flag-art{
+    position:absolute;inset:63px 4px 4px;z-index:-1;pointer-events:none;
+    background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIj48ZGVmcz48ZmlsdGVyIGlkPSJwYXBlciI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9Ii4wMTgiIG51bU9jdGF2ZXM9IjMiIHNlZWQ9IjgiIHJlc3VsdD0ibiIvPjxmZUNvbG9yTWF0cml4IGluPSJuIiB0eXBlPSJzYXR1cmF0ZSIgdmFsdWVzPSIwIi8+PC9maWx0ZXI+PGxpbmVhckdyYWRpZW50IGlkPSJsaWdodCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iLjIwIi8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iIzAwMCIgc3RvcC1vcGFjaXR5PSIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDAxIiBzdG9wLW9wYWNpdHk9Ii4yOCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI5MDAiIGhlaWdodD0iNjAwIiBmaWxsPSIjZjVmYWZmIi8+PHJlY3QgeT0iMC4wMDAiIHdpZHRoPSI5MDAiIGhlaWdodD0iNjYuNjY3IiBmaWxsPSIjMTY0YmI2Ii8+PHJlY3QgeT0iMTMzLjMzMyIgd2lkdGg9IjkwMCIgaGVpZ2h0PSI2Ni42NjciIGZpbGw9IiMxNjRiYjYiLz48cmVjdCB5PSIyNjYuNjY3IiB3aWR0aD0iOTAwIiBoZWlnaHQ9IjY2LjY2NyIgZmlsbD0iIzE2NGJiNiIvPjxyZWN0IHk9IjQwMC4wMDAiIHdpZHRoPSI5MDAiIGhlaWdodD0iNjYuNjY3IiBmaWxsPSIjMTY0YmI2Ii8+PHJlY3QgeT0iNTMzLjMzMyIgd2lkdGg9IjkwMCIgaGVpZ2h0PSI2Ni42NjciIGZpbGw9IiMxNjRiYjYiLz48cmVjdCB3aWR0aD0iMzMzLjMzMyIgaGVpZ2h0PSIzMzMuMzMzIiBmaWxsPSIjMTY0YmI2Ii8+PHBhdGggZD0iTTEzMy4zMzMgMGg2Ni42Njd2MzMzLjMzM2gtNjYuNjY3ek0wIDEzMy4zMzNoMzMzLjMzM3Y2Ni42NjdIMHoiIGZpbGw9IiNmNWZhZmYiLz48cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjYwMCIgZmlsdGVyPSJ1cmwoI3BhcGVyKSIgb3BhY2l0eT0iLjE3Ii8+PHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9InVybCgjbGlnaHQpIi8+PC9zdmc+");
+    background-size:100% 100%;background-position:center;background-repeat:no-repeat;
+    opacity:.10;
+    border-radius:2px;
+  }
+  #log > div:not(.flag-art){position:relative;text-shadow:0 1px 4px #00101d,0 0 8px #00101d}
+  @media(max-width:600px){#log .flag-art{inset:57px 3px 3px}}
+</style>
+</head>
+  <body>
+<div id="hdr">
+  <b>XRISTOS</b>
+  <span id="hdr-fw">GOLDHEN</span>
+  <div id="hdr-st" class="st">READY</div>
+</div>
+<div id="bar"><i id="fill"></i></div>
+<div id="log"><div class="flag-art" aria-hidden="true"></div></div>
+<div id="foot">XRIZTOZ</div>
+<select id="payload-select" disabled><option value="goldhen" selected>GoldHEN</option></select>
+<button id="btn-hen" type="button" disabled>GOLDHEN</button>
+<a id="btn-log" href="results.log">LOG</a>
+<div id="msg" style="display:none"></div>
+<script src="main.js"></script>
+<script>
+(function () {
+  var logEl = document.getElementById("log");
+  var stEl = document.getElementById("hdr-st");
+  var barEl = document.getElementById("bar");
+  var fillEl = document.getElementById("fill");
+  var btn = document.getElementById("b");
+  var goldBtn = document.getElementById("btn-hen");
+  var lines = [];
+  var LOGMAX = 400;
+  var origPlog = window.plog;
+
+  function setSt(text, cls) {
+    if (!stEl) return;
+    stEl.textContent = text;
+    stEl.className = "st" + (cls ? " " + cls : "");
+  }
+
+  function classFor(text) {
+    if (/FAIL|ERROR|THREW|MISMATCH|WRONG|MISSING|TIMEOUT|ABORT|NOMATCH|MISS\b|SKIP|NOWIN/i.test(text)) return "bad";
+    if (/RETRY|WARN|NO WIN/i.test(text)) return "warn";
+    if (/DONE|OK|PROVEN|READY|PASS|HIT|WIN|FOUND/i.test(text)) return "ok";
+    return "";
+  }
+
+  function addLine(text, forceCls) {
+    lines.push(text);
+    if (lines.length > LOGMAX) lines.shift();
+    if (!logEl) return;
+    var row = document.createElement("div");
+    row.textContent = text;
+    var cls = forceCls || classFor(text);
+    if (cls) row.className = cls;
+    logEl.appendChild(row);
+    while (logEl.childNodes.length > LOGMAX + 1) logEl.removeChild(logEl.children[1]);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  var sentDone = false;
+  function sendTail(reason) {
+    try {
+      var txt = "KEX14 " + reason + " attempt=" + (window.__kexAttempt || 1) + "\n" + lines.join("\n") + "\n";
+      if (navigator.sendBeacon) navigator.sendBeacon("/result", txt);
+    } catch (e) {}
+  }
+
+  function statusFor(tag, detail) {
+    var s = tag + " " + (detail || "");
+    if (tag === "X1408S-DONE") {
+      setSt("DONE", "ok");
+      if (barEl) barEl.className = "ok";
+      if (fillEl) fillEl.style.width = "100%";
+      if (goldBtn) goldBtn.textContent = "GOLDHEN // LOADED";
+      addLine("KEX  GoldHEN launched", "ok");
+      return;
+    }
+
+    if (/ERR|FAIL|ABORT|MISS|NOMATCH|THREW|MISMATCH/i.test(tag + " " + s)) {
+      setSt(/RETRY|NOWIN/.test(tag) ? "RETRY" : "FAIL", "bad");
+      if (barEl) barEl.className = "bad";
+      return;
+    }
+
+    if (/^X1408S-(IFRAME|FONT|FACE2|S1|HIT|WARM|FREED|STR|ACC|VT|CANDS|FOUND|PRE|CF|PTR|WIN|CHAIN|BUF|OFF|PATCH1|API|TEST|JSCELL|SLOTS|VER)/.test(tag)) {
+      setSt("KERNEL", "run");
+    } else if (/^X1408S-(WORKER|MC|SCAN|RIG|G-T|WENTER|DCE|GOLDFETCH|PIVOT|MAIN)/.test(tag)) {
+      setSt("KERNEL", "run");
+    } else if (/^X1408S-/.test(tag)) {
+      setSt("RUN", "run");
+    }
+  }
+
+  window.plog = function (tag, detail) {
+    try {
+      if (origPlog) origPlog(tag, detail);
+    } catch (e) {}
+    var text = String(tag || "") + (detail === undefined || detail === null || detail === "" ? "" : "  " + String(detail));
+    addLine(text);
+    try { statusFor(String(tag || ""), detail); } catch (e) {}
+    if (!sentDone && String(tag || "") === "X1408S-DONE") {
+      sentDone = true;
+      sendTail("DONE");
+    }
+    if (String(tag || "") === "X1408S-RETRY") sendTail("RETRY");
+  };
+
+  // Preserve the retry counter across the page's own reload.
+  try {
+    window.__kexAttempt = (parseInt(sessionStorage.getItem("x1408s_try") || "0", 10) || 0) + 1;
+  } catch (e) { window.__kexAttempt = 1; }
+
+  var m = /PlayStation/.test(navigator.userAgent || "");
+  setSt("READY", "");
+  addLine("XRISTOS GoldHEN 14.05", "dim");
+  addLine("KEX  app " + (m ? "PS4 browser" : navigator.userAgent || "browser") + "  //  attempt " + window.__kexAttempt, "dim");
+
+  if (btn) {
+    btn.addEventListener("click", function () {
+      setSt("RUN", "run");
+      addLine("KEX  ROOT pressed - wait, do not close or reload", "warn");
+    });
+  }
+
+  window.addEventListener("error", function (e) {
+    addLine("JS-ERR  " + (e && e.message ? e.message : "error"), "bad");
+    sendTail("JS-ERR");
+  });
+
+  window.addEventListener("pagehide", function () {
+    sendTail("PAGEHIDE");
+  });
+})();
+</script>
+</body>
+</html>
